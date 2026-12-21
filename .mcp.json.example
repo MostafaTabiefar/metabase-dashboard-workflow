@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "metabase": {
+      "type": "http",
+      "url": "https://metabase.example.com/api/metabase-mcp"
+    }
+  }
+}

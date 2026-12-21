@@ -1,0 +1,8 @@
+---
+description: Metabase dashboard workflow - project rules
+alwaysApply: true
+---
+
+Follow AGENTS.md at the repository root. It is the single source of truth for every AI tool in this repository. Never write to Metabase directly: every change goes through `node tools/workflow.mjs`.
+
+@AGENTS.md

@@ -1,0 +1,4 @@
+* text=auto
+*.png binary
+# generated files are compared byte for byte
+ai/*.md text eol=lf

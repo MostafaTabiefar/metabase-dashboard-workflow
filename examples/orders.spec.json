@@ -1,0 +1,75 @@
+{
+  "spec": "metabase-dashboard-spec/v1",
+  "name": "Orders overview",
+  "description": "Orders, revenue and categories from Metabase's Sample Database.",
+  "database": "Sample Database",
+  "collection_id": null,
+  "width": "full",
+  "parameters": [
+    { "id": "date", "name": "Order date", "type": "date/all-options", "default": "past12months~" },
+    { "id": "category", "name": "Category", "type": "string/=" }
+  ],
+  "cards": [
+    { "key": "title", "heading": "Orders overview", "layout": { "col": 0, "row": 0, "w": 24, "h": 1 } },
+    {
+      "key": "orders", "name": "Orders", "display": "scalar",
+      "description": "Number of orders placed in the selected period.",
+      "sql": "SELECT COUNT(*) AS orders\nFROM ORDERS\nJOIN PRODUCTS ON PRODUCTS.ID = ORDERS.PRODUCT_ID\nWHERE {{date}} AND {{category}}",
+      "template_tags": {
+        "date": { "type": "dimension", "field": "ORDERS.CREATED_AT", "widget-type": "date/all-options" },
+        "category": { "type": "dimension", "field": "PRODUCTS.CATEGORY", "widget-type": "string/=" }
+      },
+      "visualization_settings": { "scalar.field": "orders" },
+      "filters": { "date": "date", "category": "category" },
+      "layout": { "col": 0, "row": 1, "w": 8, "h": 3 }
+    },
+    {
+      "key": "revenue", "name": "Revenue", "display": "scalar",
+      "description": "Sum of order totals, tax included, in the selected period.",
+      "sql": "SELECT SUM(ORDERS.TOTAL) AS revenue\nFROM ORDERS\nJOIN PRODUCTS ON PRODUCTS.ID = ORDERS.PRODUCT_ID\nWHERE {{date}} AND {{category}}",
+      "template_tags": {
+        "date": { "type": "dimension", "field": "ORDERS.CREATED_AT", "widget-type": "date/all-options" },
+        "category": { "type": "dimension", "field": "PRODUCTS.CATEGORY", "widget-type": "string/=" }
+      },
+      "visualization_settings": { "scalar.field": "revenue", "column_settings": { "[\"name\",\"revenue\"]": { "number_style": "currency", "currency": "USD", "decimals": 0 } } },
+      "filters": { "date": "date", "category": "category" },
+      "layout": { "col": 8, "row": 1, "w": 8, "h": 3 }
+    },
+    {
+      "key": "aov", "name": "Average order value", "display": "scalar",
+      "description": "Revenue divided by orders in the selected period.",
+      "sql": "SELECT SUM(ORDERS.TOTAL) / COUNT(*) AS aov\nFROM ORDERS\nJOIN PRODUCTS ON PRODUCTS.ID = ORDERS.PRODUCT_ID\nWHERE {{date}} AND {{category}}",
+      "template_tags": {
+        "date": { "type": "dimension", "field": "ORDERS.CREATED_AT", "widget-type": "date/all-options" },
+        "category": { "type": "dimension", "field": "PRODUCTS.CATEGORY", "widget-type": "string/=" }
+      },
+      "visualization_settings": { "scalar.field": "aov", "column_settings": { "[\"name\",\"aov\"]": { "number_style": "currency", "currency": "USD", "decimals": 2 } } },
+      "filters": { "date": "date", "category": "category" },
+      "layout": { "col": 16, "row": 1, "w": 8, "h": 3 }
+    },
+    {
+      "key": "revenue_by_month", "name": "Revenue by month", "display": "line",
+      "description": "Sum of order totals per calendar month.",
+      "sql": "SELECT date(ORDERS.CREATED_AT, 'start of month') AS month, SUM(ORDERS.TOTAL) AS revenue\nFROM ORDERS\nJOIN PRODUCTS ON PRODUCTS.ID = ORDERS.PRODUCT_ID\nWHERE {{date}} AND {{category}}\nGROUP BY 1\nORDER BY 1",
+      "template_tags": {
+        "date": { "type": "dimension", "field": "ORDERS.CREATED_AT", "widget-type": "date/all-options" },
+        "category": { "type": "dimension", "field": "PRODUCTS.CATEGORY", "widget-type": "string/=" }
+      },
+      "visualization_settings": { "graph.dimensions": ["month"], "graph.metrics": ["revenue"] },
+      "filters": { "date": "date", "category": "category" },
+      "layout": { "col": 0, "row": 4, "w": 14, "h": 7 }
+    },
+    {
+      "key": "orders_by_category", "name": "Orders by category", "display": "row",
+      "description": "Number of orders per product category, largest first.",
+      "sql": "SELECT PRODUCTS.CATEGORY AS category, COUNT(*) AS orders\nFROM ORDERS\nJOIN PRODUCTS ON PRODUCTS.ID = ORDERS.PRODUCT_ID\nWHERE {{date}}\nGROUP BY 1\nORDER BY 2 DESC",
+      "template_tags": {
+        "date": { "type": "dimension", "field": "ORDERS.CREATED_AT", "widget-type": "date/all-options" }
+      },
+      "visualization_settings": { "graph.dimensions": ["category"], "graph.metrics": ["orders"] },
+      "filters": { "date": "date" },
+      "layout": { "col": 14, "row": 4, "w": 10, "h": 7 }
+    },
+    { "key": "notes", "text": "**Definitions.** Revenue is the order total including tax. The category filter does not apply to *Orders by category*.", "layout": { "col": 0, "row": 11, "w": 24, "h": 2 } }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__metabase__dashboard_write",
+      "mcp__metabase__question_write",
+      "mcp__metabase__collection_write",
+      "mcp__metabase__document_write",
+      "mcp__metabase__duplicate_content",
+      "mcp__metabase__metric_write",
+      "mcp__metabase__measure_write",
+      "mcp__metabase__segment_write",
+      "mcp__metabase__bookmark_content",
+      "mcp__metabase__alert_write",
+      "mcp__metabase__subscription_write"
+    ],
+    "ask": [
+      "mcp__metabase__execute_sql",
+      "Bash(node tools/workflow.mjs promote:*)",
+      "Bash(node tools/workflow.mjs discard:*)"
+    ]
+  }
+}

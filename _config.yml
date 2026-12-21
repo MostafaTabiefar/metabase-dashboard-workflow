@@ -1,0 +1,24 @@
+# GitHub Pages settings. Used only when Pages is turned on for this repository
+# (Settings -> Pages -> Deploy from branch: main, / (root)).
+title: Metabase Dashboard Workflow
+tagline: "From a Prompt to a Reviewed Dashboard"
+description: >-
+  Build and change Metabase dashboards from a prompt with any AI agent
+  (Claude Code, OpenAI Codex / ChatGPT, Gemini, Cursor, Copilot): a short
+  dashboard spec, offline lint, every query checked for several filter cases,
+  a preview dashboard and promotion only after a person approves it.
+lang: en
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/preview.png
+include:
+  - .claude
+  - .agents
+theme: jekyll-theme-cayman
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+kramdown:
+  parse_block_html: true

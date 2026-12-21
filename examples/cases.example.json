@@ -1,0 +1,8 @@
+{
+  "cases": [
+    { "name": "default period", "values": {} },
+    { "name": "closed month", "values": { "date": "2026-03-01~2026-03-31" } },
+    { "name": "narrow filter", "values": { "date": "past30days", "category": ["Gizmo"] } },
+    { "name": "empty period", "values": { "date": "2020-01-01~2020-01-31" } }
+  ]
+}

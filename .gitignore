@@ -1,0 +1,16 @@
+# secrets
+.env
+.env.*
+!.env.example
+.mcp.json
+.claude/settings.local.json
+# real dashboards, SQL, schemas, screenshots
+work/
+backups/
+*.png
+!assets/*.png
+# build and tool output
+node_modules/
+*.log
+*.zip
+*.tmp

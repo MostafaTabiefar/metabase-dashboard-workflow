@@ -1,0 +1,4 @@
+interface:
+  display_name: "Metabase Dashboard Workflow"
+  short_description: "Build Metabase dashboards from a prompt with checks and a reviewed preview"
+  default_prompt: "Use $metabase-dashboard-workflow to build this Metabase dashboard and stage a checked preview for review."
